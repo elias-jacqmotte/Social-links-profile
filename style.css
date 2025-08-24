@@ -1,0 +1,214 @@
+/* ---------------------------- */
+/*             RESET            */
+/* ---------------------------- */
+
+/* https://piccalil.li/blog/a-modern-css-reset/ */
+
+/* Box sizing */
+/* Pseudo elements are also included since it is not automatically selected. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    /* Calculating widths & heigts easier */
+}
+
+/* Reset margins */
+/* Can be used to battle "collapsing margins" */
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+p,
+figure,
+picture {
+    margin: 0;
+}
+
+
+/* Design requires no bold to be used. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+    font-weight: 400;
+}
+
+
+/* Make images easier to work with */
+img,
+picture {
+    max-width: 100%;
+    /* display: block; */
+    /* This element has been commented out, since the "hidden" attribute won't work when display block is enabled. */
+}
+
+/* Make forms elements easier to work with */
+input,
+button,
+textarea,
+select {
+    font: inherit;
+    /* Default: font properties are not inherited for these elements */
+}
+
+/* Remove animations for people who've turned them off */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* ---------------------------- */
+/*      CUSTOM PROPERTIES       */
+/* ---------------------------- */
+:root {
+    transition-behavior: allow-discrete;
+    /* Allow for discrete rules to be animatable. */
+    --clr-green: 75deg 94% 57%;
+    --clr-white: 0deg 0% 100%;
+
+    --clr-grey-700: 0deg 0% 20%;
+    --clr-grey-800: 0deg 0% 12%;
+    --clr-grey-900: 0deg 0% 8%;
+
+
+    --fs-def: 0.875rem;
+    --fs-h2: 1rem;
+
+    --ff-Inter: Inter, sans-serif;
+
+}
+
+/* ---------------------------- */
+/*       UTILITY CLASSES        */
+/* ---------------------------- */
+.flex {
+    display: flex;
+}
+
+.grid {
+    display: grid;
+}
+
+.bold {
+    font-weight: bold;
+}
+
+.clr-green {
+    color: hsl(var(--clr-green));
+}
+
+
+/* ---------------------------- */
+/*       PAGE SPECIFICS         */
+/* ---------------------------- */
+body {
+    background-color: hsl(var(--clr-grey-900));
+    color: hsl(var(--clr-white));
+    font-family: var(--ff-Inter);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: var(--fs-def);
+    min-height: 100vh;
+    position: relative;
+}
+
+a,
+a:visited {
+    text-decoration: none;
+    color: inherit;
+}
+
+a:hover,
+a:active {
+    color: hsl(var(--clr-green));
+}
+
+li::marker {
+    content: "";
+}
+
+/* Set footer to the bottom middle position. */
+.attribution {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    padding-block: 2rem;
+    text-align: center;
+}
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+    background-color: hsl(var(--clr-grey-800));
+    width: 90%;
+    border-radius: 1rem;
+    height: fit-content;
+    max-width: 400px;
+    text-align: center;
+}
+
+header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header picture img {
+    border-radius: 50%;
+    max-width: 120px;
+    aspect-ratio: 1;
+    padding: 1rem;
+}
+
+header h2 {
+    font-size: var(--fs-h2);
+    padding-bottom: 1.5rem;
+}
+
+main {
+    width: 100%;
+}
+
+.links {
+    padding: 0;
+    text-align: center;
+
+    li {
+        margin: 0.75rem;
+    }
+
+    a:hover,
+    a:active {
+        color: hsl(var(--clr-grey-700));
+        background-color: hsl(var(--clr-green));
+    }
+}
+
+.links a {
+    display: block;
+    /* Element is inline - Therefore won't extend. */
+    width: 100%;
+    height: 100%;
+    padding-block: 1rem;
+
+    background-color: hsl(var(--clr-grey-700));
+    border-radius: 1rem;
+}
